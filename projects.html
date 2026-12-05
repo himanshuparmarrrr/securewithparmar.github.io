@@ -143,7 +143,51 @@
   <h2 style="font-size: 2rem; text-align: center; margin-bottom: 40px;">Projects</h2>
 
   <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+    <article id="ansible-vm-provisioning" style="background-color: #f9f9f9; border: 1px solid #ddd; border-radius: 10px; padding: 20px; width: 300px; max-width: 100%; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+      <h3 style="color: #000; font-size: 1.3rem; margin-bottom: 10px;">
+        YAML-Driven VM Provisioning with Ansible
+      </h3>
 
+      <img
+        src="yaml-to-running-vm.png"
+        alt="YAML to a Running VM, a home-lab workflow using Git, Ansible, and VMware Fusion"
+        loading="lazy"
+        decoding="async"
+        width="1734"
+        height="907"
+        style="display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 14px;"
+      >
+
+      <p style="font-size: 0.95rem; color: #444; margin-bottom: 10px;">
+        I built a home lab that provisions Linux VMs from Git-tracked YAML
+        inventories. Each inventory defines the VM's name, CPU count, memory,
+        and virtual disk capacity.
+      </p>
+
+      <p style="font-size: 0.95rem; color: #444; margin-bottom: 10px;">
+        A Linux controller pulls the inventory from GitHub and runs Ansible
+        for the selected VM. The playbook clones a clean Kali ARM64 template
+        in VMware Fusion and applies the requested hardware settings.
+      </p>
+
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">
+        <strong>What I solved</strong><br>
+        Fusion renamed the virtual disk during cloning. I updated the
+        playbook to read the disk filename from the VM configuration so
+        a rerun could complete the resize.
+      </p>
+
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">
+        <strong>Verified result</strong><br>
+        Deployed a VM with 2 vCPUs, 2 GB RAM, and a 20 GiB virtual disk.
+        The VM booted to a clean Kali desktop.
+      </p>
+
+      <p style="font-size: 0.85rem; color: #666;">
+        <strong>Tools</strong><br>
+        Ansible, Git, GitHub, YAML, VMware Fusion, and Kali Linux ARM64
+      </p>
+    </article>
     <!-- Project Card -->
     <div style="background-color: #f9f9f9; border: 1px solid #ddd; border-radius: 10px; padding: 20px; width: 300px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
       <h3 style="color: #000; font-size: 1.3rem; margin-bottom: 10px;">
@@ -188,6 +232,7 @@
     <strong>Outcome:</strong> Successfully gained unauthorized access
   </p>
 </div>
+  </div>
 </main>
   
 
